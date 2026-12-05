@@ -32,7 +32,7 @@ export function App() {
     <div className={styles.app}>
       <BoardHeader />
       <NewCardForm />
-      <BoardColumn cards={cards} /> {/* Передаем массив сюда */}
+      <BoardColumn cards={cards} />
     </div>
   );
 }
