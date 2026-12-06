@@ -1,0 +1,14 @@
+schema: spec-driven
+change: cards-counter
+created: 2026-12-06
+status: draft
+artifacts:
+  - id: proposal
+    path: proposal.md
+    status: ready
+  - id: specs
+    path: specs/
+    status: ready
+  - id: tasks
+    path: tasks.md
+    status: blocked
