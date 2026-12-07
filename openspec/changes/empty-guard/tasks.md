@@ -11,7 +11,7 @@
 
 **Проверка:** при вводе текст отображается, при очистке — поле пустое.
 
-[ ] ## Task 2: Заменить кнопку на форму с onSubmit
+[x] ## Task 2: Заменить кнопку на форму с onSubmit
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
