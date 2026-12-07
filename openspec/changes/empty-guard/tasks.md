@@ -1,6 +1,6 @@
 # Tasks: Empty guard / защита от пустого названия
 
-[ ] ## Task 1: Добавить controlled input и state в NewCardForm
+[x] ## Task 1: Добавить controlled input и state в NewCardForm
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
