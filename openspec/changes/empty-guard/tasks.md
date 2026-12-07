@@ -1,6 +1,6 @@
 # Tasks: Empty guard / защита от пустого названия
 
-## Task 1: Добавить controlled input и state в NewCardForm ✅
+## Task 1: Добавить controlled input и state в NewCardForm 
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
@@ -11,7 +11,7 @@
 
 **Проверка:** при вводе текст отображается, при очистке — поле пустое.
 
-## Task 2: Заменить кнопку на форму с onSubmit ✅
+## Task 2: Заменить кнопку на форму с onSubmit 
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
@@ -28,7 +28,7 @@
 
 **Проверка:** нажатие Enter в поле отправляет форму (пока без коллбека), страница не перезагружается.
 
-## Task 3: Добавить prop onAdd и связать с App ✅
+## Task 3: Добавить prop onAdd и связать с App 
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`, `client/src/App.tsx`
 
@@ -50,7 +50,7 @@
 
 **Проверка:** введённое название появляется в колонке как новая карточка, поле сбрасывается.
 
-## Task 4: Добавить disabled на кнопку при пустом поле ✅
+## Task 4: Добавить disabled на кнопку при пустом поле 
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
@@ -58,7 +58,7 @@
 
 **Проверка:** при открытии доски и вводе/очистке текста кнопка переключает состояние (opacity 0.5 / 1.0, cursor not-allowed / pointer).
 
-## Task 5: Проверить, что пустое название не создаёт карточку ✅
+## Task 5: Проверить, что пустое название не создаёт карточку 
 
 **Файлы:** `client/src/components/NewCardForm/NewCardForm.tsx`
 
