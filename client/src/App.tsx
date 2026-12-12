@@ -1,38 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
-import { deleteCard } from "./api/cards";
+import { deleteCard, fetchCards } from "./api/cards"; // Добавили fetchCards
 import styles from "./App.module.css";
 import type { Card } from "./types/card";
 
-const initialCards: Card[] = [
-  {
-    id: '1',
-    title: "Первая карточка",
-    isDone: false
-  },
-  {
-    id: '2',
-    title: "Вторая карточка",
-    isDone: false
-  },
-  {
-    id: '3',
-    title: "Третья карточка",
-    isDone: true
-  },
-  {
-    id: '4',
-    title: "Четвертая карточка",
-    isDone: false
-  }
-];
-
 export function App() {
-  const [cards, setCards] = useState<Card[]>(initialCards);
+  const [cards, setCards] = useState<Card[]>([]);
 
-  const handleAddCard = (title: string) => {
+  useEffect(() => {
+    fetchCards()
+      .then(data => setCards(data))
+      .catch(err => console.error("Ошибка загрузки:", err));
+  }, []);
+
+  const handleAddCard = async (title: string) => {
     setCards(prev => [...prev, { id: crypto.randomUUID(), title, isDone: false }]);
   };
 
@@ -40,10 +23,9 @@ export function App() {
     const confirmed = window.confirm("Вы уверены, что хотите удалить эту карточку?");
     if (!confirmed) return;
 
-    setCards(prev => prev.filter(card => card.id !== id));
-
     try {
       await deleteCard(id);
+      setCards(prev => prev.filter(card => card.id !== id));
     } catch {
       alert("Не удалось удалить карточку");
     }
@@ -57,5 +39,3 @@ export function App() {
     </div>
   );
 }
-
-
