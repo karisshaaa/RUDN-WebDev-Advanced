@@ -1,34 +1,34 @@
-import { createCard, deleteCard, getAllCards } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
+import * as cardsService from "../services/cards.service.ts";
 
-export function get(req: Request, res: Response) {
-    const ourCards = getAllCards();
-    
-    res.json(ourCards);
+export async function getAll(req: Request, res: Response) {
+  const cards = await cardsService.getAllCards();
+  res.json(cards);
 }
 
-export function post(req: Request, res: Response) {
-    const title = req.body;
-    const newCard = createCard(title);
-
-    res.status(201).json(newCard);
+export async function create(req: Request, res: Response) {
+  // В req.body лежит объект { title: "..." }, а не просто строка!
+  const { title } = req.body; 
+  const card = await cardsService.createCard(title.trim());
+  res.status(201).json(card);
 }
 
-export function remove(req: Request, res: Response) {
-    const id = req.query.id?.toString();
-    console.log({id})
+export async function remove(req: Request, res: Response) {
+  // Берем ID из пути или из query, чтобы поддерживать оба варианта
+  const id = req.params.id || req.query.id?.toString();
+  console.log('Ищем ID для удаления:', id);
 
-    if (!id) {
-        res.sendStatus(400);
-        return;
-    }
+  if (!id) {
+    res.status(400).json({ error: "ID не передан" });
+    return;
+  }
 
-    const isDeleted = deleteCard(id);
+  const isDeleted = await cardsService.deleteCard(id);
 
-    if (!isDeleted) {
-        res.sendStatus(404);
-    } else {
-        res.sendStatus(204);
-    }
+  if (!isDeleted) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+
+  res.status(204).end();
 }
-

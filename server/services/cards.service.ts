@@ -21,13 +21,13 @@ let cards: Card[] = [
     },
 ];
 
-export function getAllCards() {
+export async function getAllCards(): Promise<Card[]> {
     return cards;
 }
 
-export function createCard(title: string) {
+export async function createCard(title: string): Promise<Card> {
     const newCard: Card = {
-        id: "2",
+        id: Date.now().toString(), // Генерируем уникальный ID, а не хардкодим "2"
         title: title,
         isDone: false,
         isUrgent: false
@@ -38,14 +38,15 @@ export function createCard(title: string) {
     return newCard;
 }
 
-export function deleteCard(id: string) {
-    let oldCards = cards;
+export async function deleteCard(id: string): Promise<boolean> {
+    const oldLength = cards.length;
+    
 
     const newCards = cards.filter(
-        card => card.id !== id
+        card => String(card.id) !== String(id)
     );
 
     cards = newCards;
 
-    return oldCards.length !== cards.length;
+    return oldLength !== cards.length;
 }
