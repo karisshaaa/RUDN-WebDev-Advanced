@@ -3,19 +3,19 @@ import type { Card } from "../types/card.ts";
 let cards: Card[] = [
     {
         id: '1',
-        title: 'Card 1',
+        title: 'Первая карточка',
         isDone: false,
         isUrgent: false
     },
     {
         id: '2',
-        title: 'Card 2',
+        title: 'Вторая карточка',
         isDone: false,
         isUrgent: false
     },
     {
         id: '3',
-        title: 'Card 3',
+        title: 'Третья карточка',
         isDone: false,
         isUrgent: false
     },
@@ -39,13 +39,19 @@ export function createCard(title: string) {
 }
 
 export function deleteCard(id: string) {
-    let oldCards = cards;
+    console.log('--- ПОПЫТКА УДАЛЕНИЯ ---');
+    console.log('Пришел ID:', id, 'Тип:', typeof id);
+    console.log('Все карточки до удаления:', cards);
 
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+    const cardIndex = cards.findIndex(card => String(card.id) === String(id));
 
-    cards = newCards;
+    console.log('Найден индекс:', cardIndex);
 
-    return oldCards.length !== cards.length;
+    if (cardIndex === -1) {
+        return false;
+    }
+
+    cards.splice(cardIndex, 1);
+    console.log('Карточки после удаления:', cards);
+    return true;
 }

@@ -4,10 +4,6 @@ import { checkCard } from "../middlewares/checkCard.ts";
 
 export const cardsRouter = Router();
 
-cardsRouter.get('/cards', get);
-
-cardsRouter.post('/cards', checkCard, post);
-
-
-
-cardsRouter.delete('/cards', remove);
+cardsRouter.get('/api/cards', get);
+cardsRouter.post('/api/cards', checkCard, post);
+cardsRouter.delete('/api/cards', remove);

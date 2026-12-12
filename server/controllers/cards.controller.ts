@@ -15,18 +15,18 @@ export function post(req: Request, res: Response) {
 }
 
 export function remove(req: Request, res: Response) {
-    const id = req.query.id?.toString();
+    const id = req.query.id?.toString(); 
     console.log({id})
 
     if (!id) {
-        res.sendStatus(400);
+        res.status(400).json({ error: "ID не передан" });
         return;
     }
 
     const isDeleted = deleteCard(id);
 
     if (!isDeleted) {
-        res.sendStatus(404);
+        res.status(404).json({ error: "Карточка не найдена" });
     } else {
         res.sendStatus(204);
     }
