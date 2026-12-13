@@ -3,19 +3,19 @@ import type { Card } from "../types/card.ts";
 let cards: Card[] = [
     {
         id: '1',
-        title: 'Card 1',
+        title: 'Первая карточка',
         isDone: false,
         isUrgent: false
     },
     {
         id: '2',
-        title: 'Card 2',
+        title: 'Вторая карточка',
         isDone: false,
         isUrgent: false
     },
     {
         id: '3',
-        title: 'Card 3',
+        title: 'Третья карточка',
         isDone: false,
         isUrgent: false
     },
@@ -27,7 +27,7 @@ export async function getAllCards(): Promise<Card[]> {
 
 export async function createCard(title: string): Promise<Card> {
     const newCard: Card = {
-        id: Date.now().toString(), // Генерируем уникальный ID, а не хардкодим "2"
+        id: Date.now().toString(),
         title: title,
         isDone: false,
         isUrgent: false
@@ -39,14 +39,19 @@ export async function createCard(title: string): Promise<Card> {
 }
 
 export async function deleteCard(id: string): Promise<boolean> {
-    const oldLength = cards.length;
-    
+    console.log('--- ПОПЫТКА УДАЛЕНИЯ ---');
+    console.log('Пришел ID:', id, 'Тип:', typeof id);
+    console.log('Все карточки до удаления:', cards);
 
-    const newCards = cards.filter(
-        card => String(card.id) !== String(id)
-    );
+    const cardIndex = cards.findIndex(card => String(card.id) === String(id));
 
-    cards = newCards;
+    console.log('Найден индекс:', cardIndex);
 
-    return oldLength !== cards.length;
+    if (cardIndex === -1) {
+        return false;
+    }
+
+    cards.splice(cardIndex, 1);
+    console.log('Карточки после удаления:', cards);
+    return true;
 }
