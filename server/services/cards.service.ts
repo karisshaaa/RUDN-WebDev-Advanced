@@ -21,13 +21,13 @@ let cards: Card[] = [
     },
 ];
 
-export function getAllCards() {
+export async function getAllCards(): Promise<Card[]> {
     return cards;
 }
 
-export function createCard(title: string) {
+export async function createCard(title: string): Promise<Card> {
     const newCard: Card = {
-        id: "2",
+        id: Date.now().toString(),
         title: title,
         isDone: false,
         isUrgent: false
@@ -38,7 +38,7 @@ export function createCard(title: string) {
     return newCard;
 }
 
-export function deleteCard(id: string) {
+export async function deleteCard(id: string): Promise<boolean> {
     console.log('--- ПОПЫТКА УДАЛЕНИЯ ---');
     console.log('Пришел ID:', id, 'Тип:', typeof id);
     console.log('Все карточки до удаления:', cards);
