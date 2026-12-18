@@ -8,6 +8,14 @@ type CardRow = {
   is_urgent: boolean;
 };
 
+type CardWithOwnerRow = CardRow & {
+  owner_id: number;
+};
+
+export type CardWithOwner = Card & {
+  ownerId: number;
+};
+
 function toCard(row: CardRow): Card {
   return {
     id: String(row.id),
@@ -38,6 +46,26 @@ export async function findAll(hideDone?: boolean): Promise<Card[]> {
   );
 
   return result.rows.map(toCard);
+}
+
+export async function findById(id: number): Promise<CardWithOwner | null> {
+  const result = await pool.query(
+    `SELECT id, title, is_done, is_urgent, owner_id
+     FROM cards
+     WHERE id = $1`,
+    [id],
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  const row = result.rows[0] as CardWithOwnerRow;
+
+  return {
+    ...toCard(row),
+    ownerId: row.owner_id,
+  };
 }
 
 export async function insert(title: string, ownerId: number): Promise<Card> {
