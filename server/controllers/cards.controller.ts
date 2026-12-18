@@ -29,3 +29,17 @@ export async function remove(req: Request, res: Response) {
 
   res.status(204).end();
 }
+
+export async function markDone(req: Request, res: Response) {
+  const id = String(req.params.id);
+  const { isDone } = req.body;
+
+  const card = await cardsService.setDone(id, isDone);
+
+  if (!card) {
+    res.status(404).json({ error: "Карточка не найдена" });
+    return;
+  }
+
+  res.json(card);
+}
