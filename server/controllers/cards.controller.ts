@@ -2,7 +2,20 @@ import type { Request, Response } from "express";
 import * as cardsService from "../services/cards.service.ts";
 
 export async function getAll(req: Request, res: Response) {
-  const cards = await cardsService.getAllCards();
+  let hideDone: boolean | undefined;
+
+  if (req.query.hideDone !== undefined) {
+    if (req.query.hideDone === "true") {
+      hideDone = true;
+    } else if (req.query.hideDone === "false") {
+      hideDone = false;
+    } else {
+      res.status(400).json({ error: "hideDone должен быть true или false" });
+      return;
+    }
+  }
+
+  const cards = await cardsService.getAllCards(hideDone);
   res.json(cards);
 }
 
