@@ -7,16 +7,13 @@ export async function getAll(req: Request, res: Response) {
 }
 
 export async function create(req: Request, res: Response) {
-  // В req.body лежит объект { title: "..." }, а не просто строка!
-  const { title } = req.body; 
+  const { title } = req.body;
   const card = await cardsService.createCard(title.trim());
   res.status(201).json(card);
 }
 
 export async function remove(req: Request, res: Response) {
-  // Берем ID из пути или из query, чтобы поддерживать оба варианта
-  const id = req.params.id || req.query.id?.toString();
-  console.log('Ищем ID для удаления:', id);
+  const id = String(req.params.id);
 
   if (!id) {
     res.status(400).json({ error: "ID не передан" });
