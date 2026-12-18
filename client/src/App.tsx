@@ -3,17 +3,20 @@ import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
 import { createCard, deleteCard, fetchCards, markCardDone } from "./api/cards";
+import { useBoardFiltersStore } from "./store/useBoardFiltersStore";
 import styles from "./App.module.css";
 import type { Card } from "./types/card";
 
 export function App() {
   const [cards, setCards] = useState<Card[]>([]);
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
 
   useEffect(() => {
-    fetchCards()
+    console.log("hideDone изменился:", hideDone);
+    fetchCards(hideDone)
       .then(data => setCards(data))
       .catch(err => console.error("Ошибка загрузки:", err));
-  }, []);
+  }, [hideDone]);
 
   const handleAddCard = async (title: string) => {
     try {
