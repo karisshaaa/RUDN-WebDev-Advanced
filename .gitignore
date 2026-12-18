@@ -33,3 +33,4 @@ dist-ssr
 # они лежат в .gigacode/skills/ и приезжают вместе с клоном
 .gigacode/*
 !.gigacode/skills/
+server/.env
