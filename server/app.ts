@@ -1,5 +1,6 @@
 import express from 'express';
 import { cardsRouter } from './routes/cards.router.ts';
+import { authRouter } from './routes/auth.routes.ts';
 
 export const app = express();
 
@@ -11,6 +12,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/cards', cardsRouter);
+app.use('/auth', authRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Такого пути нет: ${req.method} ${req.url}` });
