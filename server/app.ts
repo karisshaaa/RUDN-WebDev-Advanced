@@ -1,6 +1,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { cardsRouter } from './routes/cards.router.ts';
+import { cardsRouter } from './routes/cards.routes.ts';
 import { authRouter } from './routes/auth.routes.ts';
 
 export const app = express();
