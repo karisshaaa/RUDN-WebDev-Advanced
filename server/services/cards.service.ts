@@ -1,62 +1,25 @@
+import * as cardsRepository from "../repositories/cards.repository.ts";
 import type { Card } from "../types/card.ts";
 
-const cards: Card[] = [
-  {
-    id: "1",
-    title: "Первая карточка",
-    isDone: false,
-    isUrgent: false,
-  },
-  {
-    id: "2",
-    title: "Вторая карточка",
-    isDone: false,
-    isUrgent: false,
-  },
-  {
-    id: "3",
-    title: "Третья карточка",
-    isDone: false,
-    isUrgent: false,
-  },
-];
+// Временно, до темы 6: пока входа нет, все карточки создаёт один и тот же пользователь.
+// Это id пользователя из seed.sql — после npm run db:reset он всегда равен 1.
+const CURRENT_USER_ID = 1;
 
 export async function getAllCards(): Promise<Card[]> {
-  return cards;
+  return cardsRepository.findAll();
 }
 
 export async function createCard(title: string): Promise<Card> {
-  const newCard: Card = {
-    id: Date.now().toString(),
-    title,
-    isDone: false,
-    isUrgent: false,
-  };
-
-  cards.push(newCard);
-  return newCard;
+  return cardsRepository.insert(title, CURRENT_USER_ID);
 }
 
-export async function deleteCard(id: string): Promise<boolean> {
-  const cardIndex = cards.findIndex((card) => String(card.id) === String(id));
-
-  if (cardIndex === -1) {
-    return false;
-  }
-
-  cards.splice(cardIndex, 1);
-  return true;
+export async function deleteCard(id: number): Promise<boolean> {
+  return cardsRepository.deleteById(id);
 }
+
 export async function setDone(
-  id: string,
+  id: number,
   isDone: boolean,
 ): Promise<Card | null> {
-  const card = cards.find((c) => String(c.id) === String(id));
-
-  if (!card) {
-    return null;
-  }
-
-  card.isDone = isDone;
-  return card;
+  return cardsRepository.setDone(id, isDone);
 }

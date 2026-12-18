@@ -13,10 +13,10 @@ export async function create(req: Request, res: Response) {
 }
 
 export async function remove(req: Request, res: Response) {
-  const id = String(req.params.id);
+  const id = Number(req.params.id);
 
-  if (!id) {
-    res.status(400).json({ error: "ID не передан" });
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: "id карточки должен быть целым положительным числом" });
     return;
   }
 
@@ -31,9 +31,14 @@ export async function remove(req: Request, res: Response) {
 }
 
 export async function markDone(req: Request, res: Response) {
-  const id = String(req.params.id);
-  const { isDone } = req.body;
+  const id = Number(req.params.id);
 
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: "id карточки должен быть целым положительным числом" });
+    return;
+  }
+
+  const { isDone } = req.body;
   const card = await cardsService.setDone(id, isDone);
 
   if (!card) {
