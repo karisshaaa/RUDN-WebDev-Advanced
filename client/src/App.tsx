@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
-import { deleteCard, fetchCards } from "./api/cards"; // Добавили fetchCards
+import { createCard, deleteCard, fetchCards } from "./api/cards";
 import styles from "./App.module.css";
 import type { Card } from "./types/card";
 
@@ -16,7 +16,12 @@ export function App() {
   }, []);
 
   const handleAddCard = async (title: string) => {
-    setCards(prev => [...prev, { id: crypto.randomUUID(), title, isDone: false }]);
+    try {
+      const newCard = await createCard(title); // POST /cards → сервер вернул карточку с id
+      setCards(prev => [...prev, newCard]);
+    } catch {
+      alert("Не удалось создать карточку");
+    }
   };
 
   const handleDeleteCard = async (id: string) => {
@@ -24,8 +29,8 @@ export function App() {
     if (!confirmed) return;
 
     try {
-      await deleteCard(id);
-      setCards(prev => prev.filter(card => card.id !== id));
+      await deleteCard(id); // DELETE /cards/:id → 204
+      setCards(prev => prev.filter(card => card.id !== id)); // убираем из стейта
     } catch {
       alert("Не удалось удалить карточку");
     }

@@ -6,4 +6,4 @@ export const cardsRouter = Router();
 
 cardsRouter.get("/", getAll);
 cardsRouter.post("/", validateNewCard, create);
-cardsRouter.delete("/:id", remove); 
+cardsRouter.delete("/:id", remove);

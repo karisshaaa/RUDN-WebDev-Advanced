@@ -5,8 +5,8 @@ export function validateNewCard(
     res: Response, 
     next: NextFunction
 ) {
-    // Твоя проверка
-    if (!req.body.title || !req.body.title.trim()) {
+    // проверка
+    if (typeof req.body.title !== "string" || !req.body.title.trim()) {
         res.status(400).json({ error: "Название не может быть пустым" });
         return;
     }
