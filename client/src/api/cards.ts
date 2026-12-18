@@ -17,6 +17,6 @@ export async function createCard(title: string): Promise<Card> {
 }
 
 export async function deleteCard(id: string): Promise<void> {
-  const response = await fetch(`/api/cards?id=${id}`, { method: "DELETE" });
+  const response = await fetch(`/api/cards/${id}`, { method: "DELETE" });
   if (!response.ok) throw new Error("Не удалось удалить карточку");
 }
